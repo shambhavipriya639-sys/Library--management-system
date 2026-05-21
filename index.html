@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-container">
+        <div class="login-box">
+            <h1 class="login-title">Library Management System</h1>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username" class="form-label">Username</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        name="username" 
+                        class="form-input" 
+                        placeholder="Enter your username"
+                        required
+                    >
+                    <span class="error-message" id="usernameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password" class="form-label">Password</label>
+                    <div class="password-wrapper">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            class="form-input" 
+                            placeholder="Enter your password"
+                            required
+                        >
+                        <button type="button" class="toggle-password" id="togglePassword">
+                            <span class="eye-icon">👁️</span>
+                        </button>
+                    </div>
+                    <span class="error-message" id="passwordError"></span>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberMe" name="rememberMe">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="login-button">Login</button>
+
+                <div class="error-message" id="loginError"></div>
+            </form>
+
+            <div class="signup-link">
+                <p>Don't have an account? <a href="#">Sign up here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboardScreen" class="dashboard-container" style="display: none;">
+        <nav class="dashboard-navbar">
+            <div class="navbar-content">
+                <h1 class="navbar-title">📚 Library Management System</h1>
+                <div class="navbar-user">
+                    <span id="welcomeUser">Welcome, User!</span>
+                    <button id="logoutBtn" class="logout-button">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="dashboard-main">
+            <!-- Tabs Navigation -->
+            <div class="tabs-navigation">
+                <button class="tab-button active" data-tab="issue-book">
+                    <span class="tab-icon">📤</span>
+                    <span>Issue Book</span>
+                </button>
+                <button class="tab-button" data-tab="return-book">
+                    <span class="tab-icon">📥</span>
+                    <span>Return Book</span>
+                </button>
+                <button class="tab-button" data-tab="view-books">
+                    <span class="tab-icon">📖</span>
+                    <span>View Books</span>
+                </button>
+                <button class="tab-button" data-tab="manage-members">
+                    <span class="tab-icon">👥</span>
+                    <span>Manage Members</span>
+                </button>
+                <button class="tab-button" data-tab="reports">
+                    <span class="tab-icon">📊</span>
+                    <span>Reports</span>
+                </button>
+            </div>
+
+            <!-- Tab Contents -->
+            <div class="tab-content">
+                <!-- Issue Book Tab -->
+                <div id="issue-book" class="tab-pane active">
+                    <div class="tab-header">
+                        <h2>Issue a Book</h2>
+                        <p>Select a member and book to issue</p>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-group">
+                            <label>Member ID</label>
+                            <input type="text" placeholder="Enter member ID" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Book ID</label>
+                            <input type="text" placeholder="Enter book ID" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Due Date</label>
+                            <input type="date" class="form-input">
+                        </div>
+                        <button class="submit-button">Issue Book</button>
+                    </div>
+                </div>
+
+                <!-- Return Book Tab -->
+                <div id="return-book" class="tab-pane">
+                    <div class="tab-header">
+                        <h2>Return a Book</h2>
+                        <p>Record the return of a borrowed book</p>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-group">
+                            <label>Issue ID</label>
+                            <input type="text" placeholder="Enter issue ID" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Return Date</label>
+                            <input type="date" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Condition</label>
+                            <select class="form-input">
+                                <option>Good</option>
+                                <option>Fair</option>
+                                <option>Damaged</option>
+                            </select>
+                        </div>
+                        <button class="submit-button">Return Book</button>
+                    </div>
+                </div>
+
+                <!-- View Books Tab -->
+                <div id="view-books" class="tab-pane">
+                    <div class="tab-header">
+                        <h2>View Books</h2>
+                        <p>Browse all books in the library</p>
+                    </div>
+                    <div class="search-container">
+                        <input type="text" placeholder="Search by title, author, or ISBN" class="search-input">
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Book ID</th>
+                                    <th>Title</th>
+                                    <th>Author</th>
+                                    <th>ISBN</th>
+                                    <th>Quantity</th>
+                                    <th>Available</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>B001</td>
+                                    <td>The Great Gatsby</td>
+                                    <td>F. Scott Fitzgerald</td>
+                                    <td>978-0-7432-7356-5</td>
+                                    <td>5</td>
+                                    <td>3</td>
+                                </tr>
+                                <tr>
+                                    <td>B002</td>
+                                    <td>To Kill a Mockingbird</td>
+                                    <td>Harper Lee</td>
+                                    <td>978-0-06-112008-4</td>
+                                    <td>4</td>
+                                    <td>2</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Manage Members Tab -->
+                <div id="manage-members" class="tab-pane">
+                    <div class="tab-header">
+                        <h2>Manage Members</h2>
+                        <p>Add or update member information</p>
+                    </div>
+                    <div class="form-container">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Member Name</label>
+                                <input type="text" placeholder="Full name" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" placeholder="Email address" class="form-input">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" placeholder="Phone number" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label>Membership Type</label>
+                                <select class="form-input">
+                                    <option>Standard</option>
+                                    <option>Premium</option>
+                                    <option>Student</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="submit-button">Add Member</button>
+                    </div>
+                </div>
+
+                <!-- Reports Tab -->
+                <div id="reports" class="tab-pane">
+                    <div class="tab-header">
+                        <h2>Reports</h2>
+                        <p>View library statistics and reports</p>
+                    </div>
+                    <div class="reports-grid">
+                        <div class="report-card">
+                            <div class="report-icon">📚</div>
+                            <div class="report-content">
+                                <h3>Total Books</h3>
+                                <p class="report-value">250</p>
+                            </div>
+                        </div>
+                        <div class="report-card">
+                            <div class="report-icon">👥</div>
+                            <div class="report-content">
+                                <h3>Active Members</h3>
+                                <p class="report-value">45</p>
+                            </div>
+                        </div>
+                        <div class="report-card">
+                            <div class="report-icon">📤</div>
+                            <div class="report-content">
+                                <h3>Issued Books</h3>
+                                <p class="report-value">32</p>
+                            </div>
+                        </div>
+                        <div class="report-card">
+                            <div class="report-icon">⚠️</div>
+                            <div class="report-content">
+                                <h3>Overdue Books</h3>
+                                <p class="report-value">5</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
