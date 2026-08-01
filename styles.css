@@ -568,6 +568,31 @@ body {
     margin: 0;
 }
 
+.status-message {
+    margin-top: 12px;
+    font-size: 14px;
+    min-height: 20px;
+}
+
+.status-message.success {
+    color: #2e7d32;
+}
+
+.status-message.error {
+    color: #c62828;
+}
+
+.empty-state-row {
+    text-align: center;
+    color: #888;
+    font-style: italic;
+}
+
+.form-input.focused {
+    border-color: #764ba2;
+    box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.12);
+}
+
 /* Responsive Design for Dashboard */
 @media (max-width: 1024px) {
     .tabs-navigation {
